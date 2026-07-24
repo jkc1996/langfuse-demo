@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "local-langfuse-agent-poc"
+version = "0.1.0"
+description = "A small OpenAI Agents SDK application observed by self-hosted Langfuse."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "langfuse>=3.0,<5",
+  "openai-agents>=0.7,<1",
+  "openinference-instrumentation-openai-agents>=1.0,<2",
+  "python-dotenv>=1.0,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<10",
+]
+
+[project.scripts]
+support-agent = "app.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
